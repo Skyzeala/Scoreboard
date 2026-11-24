@@ -26,6 +26,7 @@
 #include "interface.h"
 #include "set.h"
 #include "sphere.h"
+#include "text.h"
 
 #include <ctime>
 #include <vector>
@@ -56,6 +57,9 @@ void timeCB(int value);
 void reshapeCanvas(int width, int height);
 
 void * font = GLUT_STROKE_MONO_ROMAN;
+GLuint font1;
+//GLuint font2;
+
 int mousePositionX;
 int mousePositionY;
 double mouseScaleX;
@@ -95,6 +99,7 @@ void displayTextBox();
 
 //drawing functions
 void drawString(float posx, float posy, float size, char * str, FontStyle style);
+
 void drawButton(float startx, float starty, float endx, float endy, Color &color);
 void drawButton(Button &button);
 void drawGrid();
@@ -210,7 +215,10 @@ void displayHomeScreen()
 
 
     drawString(column[0]+margin*2-1, row[1]+margin+2, 20, fullscreen, Regular);
-    drawString(column[7]-margin*3/2, row[2]-margin*2, 40, timeStr, Bold);
+    //drawStringU(column[0]+margin*2-1, row[1]+margin+2, WINDOW_WIDTH, WINDOW_HEIGHT, fullscreen, font1);
+    //drawString(column[7]-margin*3/2, row[2]-margin*2, 40, timeStr, Bold);
+    drawStringU(column[7]+margin*2-4, row[1]+margin*2+2, WINDOW_WIDTH, WINDOW_HEIGHT, timeStr, font1);
+    
     drawString(column[17]+2, row[2]-margin*2+2, 56, settings, Bold);
 
     drawString(column[2]+margin, row[5]-margin*3, 25, team1Name, BoldItalic);
@@ -228,6 +236,9 @@ void displayHomeScreen()
     drawString(column[14]+margin*3, row[14]+margin*2-2, 25, plus, Bold);
     
     gameBall.drawSphere(column[9], row[5]-margin*2.65, 165, WINDOW_WIDTH, WINDOW_HEIGHT);
+
+    
+    
 
     glutSwapBuffers();
 
@@ -296,7 +307,7 @@ void displayTextBox()
         drawButton(editScreenButtons[i]);
     }
     game[setNumber - 1].useTextColor();
-    drawString(125, 300, 40, discard, Bold);
+    drawString(115, 300, 40, discard, Bold);
     drawString(540, 300, 40, save, Bold);
 
     glutSwapBuffers();
@@ -453,6 +464,8 @@ void drawString(float posx, float posy, float size, char * str, FontStyle style)
     }
 }
 
+
+
 void drawGrid()
 {
     glPushMatrix();
@@ -498,6 +511,8 @@ void init()
     createButtons();
     loadSet();
     gameBall = Sphere();
+    initFont(font1, "Fonts/paper-mono-font/PaperMonoRegular-DY6r0.ttf", 50);
+    //initFont(font2, "Fonts/hina-ming-chao/Hina-Mincho-Regular.ttf", 30);
 }
 
 void createButtons()

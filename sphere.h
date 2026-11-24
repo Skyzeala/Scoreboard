@@ -21,8 +21,8 @@ class Sphere {
         void updateSphere();
 
     private:
-        static const int sphereHeightDetail = 10; //number of vertices between top and bottom of sphere
-        static const int sphereRotationalDetail = 30; //number of vertices around the sides
+        static const int sphereHeightDetail = 15; //number of vertices between top and bottom of sphere
+        static const int sphereRotationalDetail = 15; //number of vertices around the sides
         static const int numberOfTriangles = sphereHeightDetail*sphereRotationalDetail*2;
         static const int numberOfVertices = 3*numberOfTriangles;
         static const int numberOfCoordinates = 3*numberOfVertices;

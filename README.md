@@ -10,10 +10,15 @@ You can find concept art for the interface design in concept_art.png which shows
 * freeGLUT
 * ctime
 * stb_image.h https://github.com/nothings/stb/blob/master/stb_image.h
+* stb_truetype.h https://github.com/nothings/stb/blob/master/stb_truetype.h
+* g++
 
-## Build instructions for Windows 10 using VSCode
+## Build instructions
 
-You will need MinGW and freeglut and then you must tell VSCode where to look for the libraries using a .vscode folder and subsequent files.
+Using a command line, run these commands from the project folder. Change g++.exe to include the path to your compiler.
+
+g++.exe -c -Wall *.cpp -lfreeglut -lopengl32 -lglu32
+g++.exe -Wall *.o -lfreeglut -lopengl32 -lglu32 -std=c++17 -o Scoreboard.exe
 
 ## Current features
 * Current time of day updated every second
@@ -25,7 +30,7 @@ You will need MinGW and freeglut and then you must tell VSCode where to look for
 * Set number can be edited
 * Window can be resized to users needs
 * Window can be full screen or windowed
-* Sphere with a volleyball texture displayes and rotates
+* Sphere with a volleyball texture displays and rotates
 
 ## Screenshots
 ![screenshot](https://github.com/Skyzeala/Scoreboard/blob/main/ScreenshotMainMenu.png)
