@@ -58,6 +58,8 @@ void reshapeCanvas(int width, int height);
 
 void * font = GLUT_STROKE_MONO_ROMAN;
 GLuint font1;
+string paperMono = "Fonts/paper-mono-font/PaperMonoRegular-DY6r0.ttf";
+string hinaMingChaoReg = "Fonts/hina-ming-chao/Hina-Mincho-Regular.ttf";
 //GLuint font2;
 
 int mousePositionX;
@@ -194,6 +196,8 @@ void displayHomeScreen()
     char set[STRING_MAX];
     char saveSet[STRING_MAX] = "Save";
     char discardSet[STRING_MAX] = "Discard";
+    string scoreboardENG = "Scoreboard";
+    string scoreboardJP = "\u30B9\u30B3\u30A2\u30DC\u30FC\u30C9"; //scoreboard in japanese katakana
     game[setNumber - 1].getTeam1Name(team1Name);
     game[setNumber - 1].getTeam2Name(team2Name);
     toString(game[setNumber - 1].getScore1(), score1);
@@ -213,11 +217,19 @@ void displayHomeScreen()
 
     game[setNumber - 1].useTextColor();
 
+    
+    Text::draw(hinaMingChaoReg, 33, column[1]+margin*6, row[1]+margin*2+2, scoreboardENG, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, game[setNumber - 1].getTextColor());
+    Text::draw(hinaMingChaoReg, 33, column[13]+margin*3, row[1]+margin*2+2, scoreboardJP, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, game[setNumber - 1].getTextColor());
 
     drawString(column[0]+margin*2-1, row[1]+margin+2, 20, fullscreen, Regular);
     //drawStringU(column[0]+margin*2-1, row[1]+margin+2, WINDOW_WIDTH, WINDOW_HEIGHT, fullscreen, font1);
     //drawString(column[7]-margin*3/2, row[2]-margin*2, 40, timeStr, Bold);
-    drawStringU(column[7]+margin*2-4, row[1]+margin*2+2, WINDOW_WIDTH, WINDOW_HEIGHT, timeStr, font1);
+    //drawStringU(column[7]+margin*2-4, row[1]+margin*2+2, WINDOW_WIDTH, WINDOW_HEIGHT, timeStr, font1);
+    Text::draw(paperMono, 50, column[7]+margin*2-4, row[1]+margin*2+2, timeStr, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, game[setNumber - 1].getTextColor());
+               
     
     drawString(column[17]+2, row[2]-margin*2+2, 56, settings, Bold);
 
@@ -360,7 +372,7 @@ void keyboardCB(unsigned char key, int mousex, int mousey) //window relative coo
               
             inputString[textBoxIndex] = '\0';
         }
-        else if (key == 13) //if enter is pressed, act like save
+        else if (key == 13) //if enter is pressed, act like "save"
         {
             saveInput();
         }

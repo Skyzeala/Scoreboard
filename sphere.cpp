@@ -121,7 +121,7 @@ Sphere::Sphere() //create a unit sphere
     }
 }
 
-
+/*
 Sphere::Sphere(const Sphere &sphere) : 
     ballTexture(ballTexture), ballRotX(ballRotX), ballRotY(ballRotY), ballRotZ(ballRotZ)
 {
@@ -130,7 +130,7 @@ Sphere::Sphere(const Sphere &sphere) :
         this->sphereTextureCoordinates[i] = sphereTextureCoordinates[i];
     }
 }
-
+*/
 
 
 Sphere::~Sphere() 

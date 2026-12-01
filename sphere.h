@@ -15,7 +15,7 @@ class Sphere {
 
     public:
         Sphere();
-        Sphere(const Sphere &sphere);
+        //Sphere(const Sphere &sphere);
         ~Sphere();
         void drawSphere(int xpos, int ypos, float size, int winWidth, int winHeight);
         void updateSphere();
