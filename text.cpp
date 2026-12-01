@@ -39,7 +39,7 @@ std::vector<uint32_t> decodeUtf8(const std::string& s)
 
 
 // Encode one codepoint as UTF-8. Returns the byte count.
-static int encodeUtf8(unsigned int cp, char out[4])
+int encodeUtf8(unsigned int cp, char out[4])
 {
     if (cp < 0x80)    { out[0] = (char)cp; return 1; }
     if (cp < 0x800)   { out[0] = (char)(0xC0 | (cp >> 6));
@@ -354,7 +354,7 @@ FontFace* face(const std::string& path, int px)
 
 
 void Text::draw(const std::string& fontPath, int px, float x, float y,
-                const std::string& utf8, int winW, int winH, Color c)
+                const std::string& utf8, int winW, int winH, const Color &c)
 {
     FontFace* f = face(fontPath, px);
     if (!f) return;
@@ -365,10 +365,13 @@ void Text::draw(const std::string& fontPath, int px, float x, float y,
     while (*s) cps.push_back(nextCodepoint(s));
     for (unsigned int cp : cps) if (cp >= 32) f->glyph(cp);
 
-    // pass 2: draw
-    glMatrixMode(GL_PROJECTION);  glPushMatrix();  glLoadIdentity();
+    glMatrixMode(GL_PROJECTION);  
+    glPushMatrix();  
+    glLoadIdentity();
     glOrtho(0, winW, winH, 0, -1, 1);
-    glMatrixMode(GL_MODELVIEW);   glPushMatrix();  glLoadIdentity();
+    glMatrixMode(GL_MODELVIEW);   
+    glPushMatrix();  
+    glLoadIdentity();
 
     glEnable(GL_TEXTURE_2D);
     glEnable(GL_BLEND);

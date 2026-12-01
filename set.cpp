@@ -10,8 +10,8 @@ Set::Set() :
     textColor(Color(0.0,0.1,0)),
     accentColor(Color(0.8,0.8,0.8)),
     interactColor(Color(0.3,0.3,0.3)),
-    team1Color(Color(0.1,0.2,0.9)),
-    team2Color(Color(0.9,0.2,0.1))
+    team1Color(Color(0.2,0.3,1.0)),
+    team2Color(Color(1.0,0.3,0.2))
 { 
 }
 Set::Set(const Set &set) :

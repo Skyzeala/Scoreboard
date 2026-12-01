@@ -58,7 +58,7 @@ void reshapeCanvas(int width, int height);
 
 void * font = GLUT_STROKE_MONO_ROMAN;
 GLuint font1;
-string paperMono = "Fonts/paper-mono-font/PaperMonoRegular-DY6r0.ttf";
+string paperMonoReg = "Fonts/paper-mono-font/PaperMonoRegular-DY6r0.ttf";
 string hinaMingChaoReg = "Fonts/hina-ming-chao/Hina-Mincho-Regular.ttf";
 //GLuint font2;
 
@@ -217,35 +217,70 @@ void displayHomeScreen()
 
     game[setNumber - 1].useTextColor();
 
+    Color textColor = game[setNumber - 1].getTextColor();
     
-    Text::draw(hinaMingChaoReg, 33, column[1]+margin*6, row[1]+margin*2+2, scoreboardENG, 
-               WINDOW_WIDTH, WINDOW_HEIGHT, game[setNumber - 1].getTextColor());
+    Text::draw(hinaMingChaoReg, 33, column[1]+margin*8, row[1]+margin*2+2, scoreboardENG, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
     Text::draw(hinaMingChaoReg, 33, column[13]+margin*3, row[1]+margin*2+2, scoreboardJP, 
-               WINDOW_WIDTH, WINDOW_HEIGHT, game[setNumber - 1].getTextColor());
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
 
-    drawString(column[0]+margin*2-1, row[1]+margin+2, 20, fullscreen, Regular);
+
+    Text::draw(paperMonoReg, 30, column[0]+margin+4, row[1]+margin*2-2, fullscreen, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+    Text::draw(paperMonoReg, 50, column[7]+margin*2-4, row[1]+margin*2+2, timeStr, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+    Text::draw(paperMonoReg, 50, column[17]+margin+2, row[1]+margin*2, settings, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+
+    //drawString(column[0]+margin*2-1, row[1]+margin+2, 20, fullscreen, Regular);
     //drawStringU(column[0]+margin*2-1, row[1]+margin+2, WINDOW_WIDTH, WINDOW_HEIGHT, fullscreen, font1);
     //drawString(column[7]-margin*3/2, row[2]-margin*2, 40, timeStr, Bold);
     //drawStringU(column[7]+margin*2-4, row[1]+margin*2+2, WINDOW_WIDTH, WINDOW_HEIGHT, timeStr, font1);
-    Text::draw(paperMono, 50, column[7]+margin*2-4, row[1]+margin*2+2, timeStr, 
-               WINDOW_WIDTH, WINDOW_HEIGHT, game[setNumber - 1].getTextColor());
-               
     
-    drawString(column[17]+2, row[2]-margin*2+2, 56, settings, Bold);
+    //drawString(column[17]+2, row[2]-margin*2+2, 56, settings, Bold);
 
-    drawString(column[2]+margin, row[5]-margin*3, 25, team1Name, BoldItalic);
-    drawString(column[10]+margin, row[5]-margin*3, 25, team2Name, BoldItalic);
-    drawString(column[2], row[12]+margin, 222, score1, Heavy);
-    drawString(column[10], row[12]+margin, 222, score2, Heavy);
+    Text::draw(hinaMingChaoReg, 40, column[2]+margin*2, row[5]-margin*3, team1Name, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+    Text::draw(hinaMingChaoReg, 40, column[10]+margin*2, row[5]-margin*3, team2Name, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
 
-    drawString(column[8]+margin*2, row[8], 60, set, Bold);
-    drawString(column[8]+margin*3, row[11]-margin*3, 25, saveSet, Regular);
-    drawString(column[8]+margin*2, row[13]-margin*4, 17, discardSet, Regular);
+    //drawString(column[2]+margin, row[5]-margin*3, 25, team1Name, BoldItalic);
+    //drawString(column[10]+margin, row[5]-margin*3, 25, team2Name, BoldItalic);
 
-    drawString(column[3]+margin*3, row[14]+margin*2-2, 25, minus, Bold);
-    drawString(column[6]+margin*3, row[14]+margin*2-2, 25, plus, Bold);
-    drawString(column[11]+margin*3, row[14]+margin*2-2, 25, minus, Bold);
-    drawString(column[14]+margin*3, row[14]+margin*2-2, 25, plus, Bold);
+    Text::draw(paperMonoReg, 317, column[2], row[12]+margin, score1, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+    Text::draw(paperMonoReg, 317, column[10], row[12]+margin, score2, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+
+    //drawString(column[2], row[12]+margin, 222, score1, Heavy);
+    //drawString(column[10], row[12]+margin, 222, score2, Heavy);
+
+    Text::draw(paperMonoReg, 85, column[8]+margin*2, row[8], set, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+
+    //drawString(column[8]+margin*2, row[8], 60, set, Bold);
+
+    Text::draw(hinaMingChaoReg, 38, column[8]+margin*4, row[11]-margin*3, saveSet, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+    Text::draw(hinaMingChaoReg, 29, column[8]+margin*3, row[13]-margin*3, discardSet, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+
+    //drawString(column[8]+margin*3, row[11]-margin*3, 25, saveSet, Regular);
+    //drawString(column[8]+margin*2, row[13]-margin*4, 17, discardSet, Regular);
+
+    Text::draw(paperMonoReg, 50, column[3]+margin*2, row[14]+margin*2, minus, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+    Text::draw(paperMonoReg, 50, column[6]+margin*2, row[14]+margin*2, plus, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+    Text::draw(paperMonoReg, 50, column[11]+margin*2, row[14]+margin*2, minus, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+    Text::draw(paperMonoReg, 50, column[14]+margin*2, row[14]+margin*2, plus, 
+               WINDOW_WIDTH, WINDOW_HEIGHT, textColor);
+
+    //drawString(column[3]+margin*3, row[14]+margin*2-2, 25, minus, Bold);
+    //drawString(column[6]+margin*3, row[14]+margin*2-2, 25, plus, Bold);
+    //drawString(column[11]+margin*3, row[14]+margin*2-2, 25, minus, Bold);
+    //drawString(column[14]+margin*3, row[14]+margin*2-2, 25, plus, Bold);
     
     gameBall.drawSphere(column[9], row[5]-margin*2.65, 165, WINDOW_WIDTH, WINDOW_HEIGHT);
 

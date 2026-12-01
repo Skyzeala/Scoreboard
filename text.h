@@ -23,7 +23,7 @@ void drawStringU(float x, float y, int windowWidth, int windowHeight, const char
 class Text {
 public:
     static void draw(const std::string& fontPath, int px, float x, float y,
-                     const std::string& utf8, int winW, int winH, Color c = {1, 1, 1});
+                     const std::string& utf8, int winW, int winH, const Color &c);
 
 private:
     //static FontFace* face(const std::string& path, int px);
